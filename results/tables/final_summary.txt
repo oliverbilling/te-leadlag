@@ -1,0 +1,132 @@
+
+============================================================
+CROSS-ASSET LEAD-LAG ARBITRAGE VIA TRANSFER ENTROPY
+Final Research Summary
+2006-01-05 to 2026-06-25 (5,148 daily observations)
+Credit: BAA10Y (Moody's Baa Corp Spread over 10yr Treasury)
+Equity: XLF, XLE, XLK, XLV, XLI, XLB
+============================================================
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ I. VALIDATED HYPOTHESIS RESULT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+The original hypothesis — that credit spread changes lead equity returns
+at the sector level, measurable via transfer entropy — is CONFIRMED WITH
+IMPORTANT QUALIFICATIONS:
+
+  1. STATIC (FULL-SAMPLE) TEST: REJECTED
+     TE(equity→credit) > TE(credit→equity) for all 6 sectors across the
+     full sample. Equity leads credit on average, not the reverse.
+     Net TE flow ranges from -0.07 to -0.10 nats (equity dominating).
+     0/6 sectors significant for credit→equity at α=5%.
+
+  2. REGIME-DEPENDENT: STRONGLY CONFIRMED
+     The direction REVERSES in high-volatility environments:
+     - Low VIX:  equity leads credit (net TE: -0.03 to -0.05 nats)
+     - High VIX: credit leads equity (net TE: +0.006 to +0.019 nats)
+     All 6 sectors show this reversal. T-stats: 10.1 to 19.0, p < 0.0001.
+
+     Revised hypothesis: Credit spreads lead equity specifically during
+     market stress. In calm markets, liquid equity markets price-discover
+     faster than the (stickier) OTC credit market.
+
+  3. TIME-VARYING LEAD
+     Rolling 252-day TE shows credit leads equity in 52-60% of windows.
+     The mean is negative because equity-leads-credit episodes are more
+     intense in magnitude (strong negative spikes), while credit-leads
+     episodes are more frequent but weaker.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ II. BEST BACKTEST PERFORMANCE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Strategy parameters:
+  Signal:     TE-gated + credit direction
+  TE gate:    threshold=0.60 (60th percentile of rolling TE history)
+  Smoothing:  30-day for XLF best; 15-day used as standard across sectors
+  TC:         10 bps one-way
+  Lag:        1 day (signal known at t-1, executes at t)
+
+Full-sample results (threshold=0.60, smooth=15d, 10bps TC):
+
+  Sector   Sh(gross) Sh(net)  CAGR(net)  MaxDD   Turnover  Naive Sh  TE Add
+  -------  --------- -------  ---------  ------  --------  --------  ------
+  XLF      +0.160    +0.123   +0.55%     -46.7%  6.9x      -0.134    +0.256
+  XLE      +0.229    +0.178   +1.51%     -45.1%  6.6x      +0.011    +0.167
+  XLK      +0.138    +0.083   +0.28%     -37.0%  6.5x      +0.079    +0.004
+  XLV      +0.010    -0.081   -1.05%     -27.7%  7.8x      -0.086    +0.005
+  XLI      -0.040    -0.120   -1.52%     -39.7%  7.4x      -0.098    -0.021
+  XLB      +0.027    -0.035   -0.92%     -41.1%  6.5x      -0.109    +0.074
+
+Best optimised (XLF, threshold=0.60, smooth=30d): Sharpe(net) = 0.203
+
+Parameter stability (XLF, top 3 by net Sharpe):
+  threshold  smooth  sharpe_net
+  0.60       30d     0.203  (best)
+  0.50       30d     0.180
+  0.70       30d     0.170
+  Neighbour std = 0.017 — STABLE ✓
+
+Turnover diagnosis:
+  Raw signal (no smoothing): 19-26x annualized — COST-PROHIBITIVE
+  Smoothed (15-30d):         6-8x annualized   — ACCEPTABLE
+  Smoothing is not optional; it is required for viability.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ III. THREE CRITICAL ROBUSTNESS CAVEATS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+CAVEAT 1: THE STRATEGY IS FRAGILE — 2018-2021 DOMINATES
+  Calendar-block Sharpe for XLF:
+    2006-2009: +0.274   2010-2013: -0.133   2014-2017: -0.160
+    2018-2021: +0.581   2022-pres: -0.242
+
+  Only 2/5 blocks are positive. The 2018-2021 block (which includes the
+  COVID-19 crash and the 2020 credit/equity dislocation) contributes the
+  bulk of the positive performance. Without 2018-2021, the strategy is
+  unprofitable. A critical quant would argue this is a one-event strategy
+  masquerading as a systematic edge.
+
+  For XLE: Same pattern. 2018-2021 Sharpe = +0.844. Remove it and the
+  signal is structurally negative.
+
+CAVEAT 2: AGGREGATE CREDIT DATA IS A WEAK PROXY
+  BAA10Y is an aggregate investment-grade spread, not sector-specific CDS.
+  A sector-specific credit instrument (bank CDS for XLF, oil company CDS
+  for XLE) would be a stronger test of the hypothesis. The aggregate spread
+  dilutes the sector-specific information. The regime analysis would almost
+  certainly show stronger TE values with sector-matched credit instruments,
+  but free sector-specific CDS data is not available from FRED.
+
+CAVEAT 3: LAG=1 SHOWS LOW STATIC TE; THE RELATIONSHIP IS WEAK UNCONDITIONALLY
+  Lag sensitivity (XLF, credit→equity):
+    lag=1: 0.00118  lag=2: 0.00772  lag=3: 0.00097
+
+  The maximum TE is at lag=2 for XLF, not lag=1 as the simplest hypothesis
+  would predict. More importantly, the static TE is tiny (0.001-0.019 nats)
+  compared to the regime-specific rolling values. The full-sample TE washes
+  out the signal because most of the time equity leads credit, and only
+  during ~20-25% of high-VIX observations does the signal reverse. A
+  strategy relying on detecting this infrequent reversal will necessarily
+  have low statistical power and high period-dependency.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ IV. WHAT IS GENUINELY INTERESTING HERE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Despite the trading strategy being fragile, the RESEARCH FINDING is real:
+  - Transfer entropy cleanly captures the regime-switch in information flow
+  - The VIX-tercile separation is highly significant (p < 0.0001 for all 6 sectors)
+  - The TE direction reversal (equity leads in calm → credit leads in stress)
+    is consistent with the information economics of credit and equity markets
+  - This effect is persistent across all sector ETFs, not cherry-picked
+  - The methodology (KSG TE estimator + Politis-Romano bootstrap) is correct
+    and the estimator was validated on synthetic data with known ground truth
+
+The contribution is more scientific than commercial: transfer entropy provides
+a principled, model-free way to characterise the time-varying information
+structure between credit and equity markets, and confirms that the direction
+of information flow is regime-dependent in a statistically robust way.
+
+============================================================

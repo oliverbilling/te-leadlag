@@ -1,0 +1,11 @@
+test,passed,detail
+A1: TE(X→Y) ≈ 0 (indep),True,TE=0.00000 < 0.03
+A2: TE(Y→X) ≈ 0 (indep),True,TE=0.00000
+B1: TE(X→Y) > TE(Y→X) (linear),True,TE(X→Y)=0.46677  TE(Y→X)=0.00000  ratio=46676950.14×
+B2: TE(X→Y) clearly positive,True,TE(X→Y)=0.46677
+B3: Granger X→Y sig (p<0.05),True,Granger p(X→Y)=0.0000
+C1: Granger FAILS on nonlinear (p>=0.05),True,Granger p(X->Y)=0.1624 >=0.05 Granger correctly finds no LINEAR cause
+C2: TE(X->Y) > TE(Y->X) (nonlinear),True,TE(X->Y)=0.55154  TE(Y->X)=0.01031  ratio=53.51x
+C3: TE detects nonlinear direction,True,TE(X->Y)=0.55154 > 0.01
+D: k_nn sensitivity < 25% of mean TE,True,"range=0.08994 = 19.9% of mean; across k=[3, 5, 7, 10, 15]"
+E: TE converges (tail std < 0.015),True,last-3 std=0.00000

@@ -1,0 +1,10 @@
+Series,ADF p,ADF (reject unit root?),KPSS p,KPSS (fail reject stat?),Verdict
+XLF,0.0000,Yes,0.1000,Yes,Stationary
+XLE,0.0000,Yes,0.1000,Yes,Stationary
+XLK,0.0000,Yes,0.1000,Yes,Stationary
+XLV,0.0000,Yes,0.1000,Yes,Stationary
+XLI,0.0000,Yes,0.1000,Yes,Stationary
+XLB,0.0000,Yes,0.1000,Yes,Stationary
+QUALITY_SPREAD,0.0000,Yes,0.1000,Yes,Stationary
+BAA10Y,0.0000,Yes,0.1000,Yes,Stationary
+AAA10Y,0.0000,Yes,0.1000,Yes,Stationary

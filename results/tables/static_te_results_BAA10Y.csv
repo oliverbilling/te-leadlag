@@ -1,0 +1,7 @@
+Credit,Ticker,Sector,TE(cr->eq),TE(eq->cr),Net flow,p(cr->eq),p(eq->cr),Sig (a=5%)?,Sig (BH-5%)?
+BAA10Y,XLF,Financials,0.00118,0.10414,-0.10296,0.848,0.364,No,No
+BAA10Y,XLE,Energy,0.01908,0.10538,-0.08630,0.182,0.374,No,No
+BAA10Y,XLK,Technology,0.00474,0.09595,-0.09121,0.556,0.485,No,No
+BAA10Y,XLV,Health Care,0.00000,0.07810,-0.07810,1.000,0.717,No,No
+BAA10Y,XLI,Industrials,0.00000,0.08638,-0.08638,1.000,0.657,No,No
+BAA10Y,XLB,Materials,0.01546,0.09023,-0.07477,0.354,0.717,No,No
